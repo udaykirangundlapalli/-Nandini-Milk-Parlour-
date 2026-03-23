@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandini Milk Parlour | Premium Dairy</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar-glass">
+        <a href="#" class="logo">
+            <img src="images/logo.jpg" alt="Nandini Parlour Logo" class="nav-logo-img">
+            Nandini<span>Parlour</span>
+        </a>
+        <nav class="nav-links d-flex align-items-center">
+            <a href="#sectionHome">Home</a>
+            <a href="#sectionExplore">Products</a>
+            <a href="#sectionFavorites">Favorites ( <span id="favCount">0</span> )</a>
+            <a href="#sectionGallery">Gallery</a>
+            <a href="#sectionContact">Contact</a>
+            <button id="themeToggle" class="theme-toggle-btn ml-4" title="Toggle Dark/Light Mode">🌙</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sectionHome" class="hero position-relative">
+            <div id="particles-js"></div>
+            <div class="container text-center hero-content position-relative" style="z-index: 10;">
+                <h1 class="slide-up"><span id="typewriter-text"></span><span class="typewriter-cursor">|</span></h1>
+                <p class="fade-in mt-3">Pure, healthy, and trusted dairy delivered to your neighborhood.</p>
+                <a href="#sectionExplore" class="btn-primary-custom d-inline-block text-decoration-none mt-4 btn-pulse">Explore Products</a>
+            </div>
+        </section>
+
+        <section id="sectionExplore" class="search-area pt-5 pb-5 alt-bg">
+            <div class="container py-5">
+                <div class="search-wrapper mx-auto text-center mb-5">
+                    <h2 class="section-title mb-4 slide-up">Our Fresh Products</h2>
+                    <input id="searchInput" type="search" placeholder="Search for milk, ghee, sweets..." class="search-input shadow-sm">
+                    <div class="category-pills mt-4 text-center">
+                        <button class="filter-pill active" onclick="filterCategory('All')">All</button>
+                        <button class="filter-pill" onclick="filterCategory('Milk')">🥛 Milk</button>
+                        <button class="filter-pill" onclick="filterCategory('Dairy')">🧀 Dairy & Ghee</button>
+                        <button class="filter-pill" onclick="filterCategory('Sweets')">🍬 Sweets</button>
+                        <button class="filter-pill" onclick="filterCategory('Ice Cream')">🍦 Ice Cream</button>
+                        <button class="filter-pill" onclick="filterCategory('Pantry')">🥫 Pantry & Extras</button>
+                    </div>
+                </div>
+                <div class="row mt-5" id="searchResults"></div> 
+            </div>
+        </section>
+
+        <section id="sectionFavorites" class="search-area pt-5 pb-5">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="section-title slide-up">Your Saved Items</h2>
+                    <p class="text-muted-custom">Your personal wishlist of Nandini products.</p>
+                </div>
+                <div class="row" id="favoritesResults"></div>
+            </div>
+        </section>
+
+        <section id="sectionGallery" class="search-area pt-5 pb-5 alt-bg">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="section-title slide-up">Store Gallery</h2>
+                    <p class="text-muted-custom">A look inside our daily operations and fresh stock.</p>
+                </div>
+                <div class="gallery-grid" id="galleryGrid">
+                    <img src="images/milk_green_small.jpg" class="gallery-img shadow-sm" alt="Nandini Green Milk">
+                    <img src="images\milk_orange_500.jpg" class="gallery-img shadow-sm" alt="Nandini Orange Milk">
+                    <img src="images\milk_blue_500.jpg" class="gallery-img shadow-sm" alt="Nandini Blue Milk">
+                    
+                    <img src="images/curd_small.jpg" class="gallery-img shadow-sm" alt="Nandini Curd Cup">
+                    <img src="images/curd_big.jpg" class="gallery-img shadow-sm" alt="Nandini Curd Tub">
+                    
+                    <img src="images/cooking_butter.jpg" class="gallery-img shadow-sm" alt="Nandini Cooking Butter">
+                    <img src="images/paneer.jpg" class="gallery-img shadow-sm" alt="Nandini Fresh Paneer">
+                    
+                    <img src="images/badam_milk.jpg" class="gallery-img shadow-sm" alt="Nandini Badam Milk">
+                    <img src="images/lassi.jpg" class="gallery-img shadow-sm" alt="Nandini Lassi">
+                    <img src="images/buttermilk.jpg" class="gallery-img shadow-sm" alt="Nandini Buttermilk">
+                
+                     <img src="images\rasgulla_tin.jpg" class="gallery-img shadow-sm" alt="Nandini rasgulla">
+                     <img src="images\peda.jpg" class="gallery-img shadow-sm" alt="Nandini peda">
+                     <img src="images\mysore_pak.jpg" class="gallery-img shadow-sm" alt="Nandini mysore_pak">
+                     <img src="images\vanilla_milkshake.jpg" class="gallery-img shadow-sm" alt="Nandini vanilla_milkshake">
+                
+
+                     <img src="images\vanilla_icecream.jpg" class="gallery-img shadow-sm" alt="Nandini vanilla_icecream">
+                     <img src="images\butterscotch_icecream.jpg" class="gallery-img shadow-sm" alt="Nandini butterscotch_icecream">
+                </div>
+            </div>
+        </section>
+
+       <section id="sectionContact" class="search-area pt-5 pb-5">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 text-center">
+                        <h2 class="section-title slide-up mb-4">Visit Us</h2>
+                        <p class="text-muted-custom mb-4">Drop by our Koramangala store or message us directly on WhatsApp for quick orders and inquiries.</p>
+                        
+                        <a href="https://wa.me/919019413785" target="_blank" class="btn-primary-custom d-inline-block text-decoration-none mb-5" style="background-color: #25D366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);">
+                            💬 Chat on WhatsApp
+                        </a>
+                        
+                        <h4 class="mb-4 text-muted-custom">Or write your message here:</h4>
+
+                        <form id="contactForm" class="contact-form text-left shadow-sm">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" id="waName" class="form-control custom-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Your Inquiry / Order</label>
+                                <textarea id="waMessage" class="form-control custom-input" rows="4" required placeholder="E.g., I would like to order 5 packets of Blue Milk..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary-custom w-100 mt-3" style="background-color: #25D366;">Send via WhatsApp</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="mapModal" class="modal-overlay d-none">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModals()">×</button>
+            <div id="mapContainer" class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.5!2d77.6!3d12.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU0JzAwLjAiTiA3N8KwMzYnMDAuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="detailsModal" class="modal-overlay d-none">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="close-btn" onclick="closeModals()">×</button>
+            <h3 id="detailsTitle" class="mb-3 font-weight-bold" style="color: var(--text-main);"></h3>
+            <div class="text-center mb-3">
+                <img id="detailsImg" src="" alt="Product" style="max-height: 200px; border-radius: 8px;">
+            </div>
+            <div id="detailsContent" class="wiki-scroll-area mt-3" style="font-size: 1.1rem;"></div>
+            <button class="btn-primary-custom w-100 mt-4" onclick="closeModals()">Close Details</button>
+        </div>
+    </div>
+
+    <div id="lightboxModal" class="modal-overlay d-none">
+        <button class="close-btn" style="top: 20px; right: 30px;" onclick="closeModals()">×</button>
+        <img id="lightboxImg" src="" alt="Gallery View" class="lightbox-img">
+    </div>
+
+    <a href="https://api.whatsapp.com/send?phone=919876543210&text=Hello%20Nandini%20Parlour,%20I%20would%20like%20to%20know%20more%20about%20your%20products." class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" class="wa-icon" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.05 1.143h-.05C7.16 1.143 0 8.303 0 17.143c0 3.52 1.134 6.846 3.2 9.565L1.082 31.543l4.98-1.332c2.564 1.83 5.614 2.845 8.938 2.845h.05c8.84 0 16-7.16 16-16S24.89 1.143 16.05 1.143z" fill="#4CAF50"/>
+            <path d="M16.05 30.605h-.04c-3.05 0-5.908-.857-8.312-2.39l-.597-.354-3.666.98.998-3.576-.388-.617A14.54 14.54 0 012.448 17.14c0-7.986 6.494-14.48 14.48-14.48s14.48 6.494 14.48 14.48c0 7.985-6.493 14.48-14.48 14.48z" fill="#FAFAFA"/>
+            <path d="M22.5 21.626c-.302-.15-1.782-.88-2.058-.98-.276-.1-.478-.15-.678.15-.202.302-.78 .98-.956 1.18-.176.202-.352.227-.654.076-1.503-.75-2.614-1.39-3.612-2.735-.256-.346-.027-.533.123-.683.136-.136.302-.352.453-.528.15-.176.202-.302.302-.503.1-.2.05-.377-.025-.528-.076-.15-.678-1.636-.93-2.24-.244-.59-.492-.51-.678-.52h-.58c-.2 0-.528.076-.804.377-.276.302-1.056 1.03-1.056 2.515s1.08 2.917 1.232 3.118c.15.202 2.126 3.245 5.148 4.548 2.016.868 2.848.98 3.843.826 1.127-.174 2.378-.973 2.716-1.91.336-.94.336-1.745.236-1.91-.1-.166-.376-.266-.678-.416z" fill="#FAFAFA"/>
+        </svg>
+    </a>
+
+    <footer class="pt-5 pb-3 alt-bg" style="border-top: 1px solid var(--border-color);">
+        <div class="container text-center">
+            <p class="text-muted-custom">© 2026 Nandini Milk Parlour. Built by G uday kiran.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
