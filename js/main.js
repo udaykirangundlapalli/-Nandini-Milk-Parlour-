@@ -9,7 +9,7 @@ const allProducts = [
     { id: 7, title: "Nandini Blue Milk (500ml)", category: "Milk", price: 24, snippet: "Standardized Milk, 500ml pouch.", image: "images/milk_blue_500.jpg", details: "Standardized milk perfect for tea and coffee." },
     
     // --- Curd & Ghee (Dairy) ---
-    { id: 8, title: "Nandini Curd (200ml)", category: "Dairy", price: 13, snippet: "Fresh Curd, 200ml pouch.", image: "images/curd_small.jpg", naturally: "Thick and tasty naturally set curd." },
+    { id: 8, title: "Nandini Curd (200ml)", category: "Dairy", price: 13, snippet: "Fresh Curd, 200ml pouch.", image: "images/curd_small.jpg", details: "Thick and tasty naturally set curd." },
     { id: 9, title: "Nandini Curd (500ml)", category: "Dairy", price: 28, snippet: "Fresh Curd, 500ml pouch.", image: "images/curd_500.jpg", details: "Thick and tasty naturally set curd." },
     { id: 10, title: "Nandini Curd (1 Ltr)", category: "Dairy", price: 54, snippet: "Fresh Curd, 1 Litre pouch.", image: "images/curd_big.jpg", details: "Thick and tasty naturally set curd." },
     { id: 11, title: "Pure Cow Ghee (200ml)", category: "Dairy", price: 135, snippet: "Pure Cow Ghee pack.", image: "images/ghee_200.jpg", details: "Aromatic pure cow ghee." },
@@ -31,11 +31,11 @@ const allProducts = [
 
     // --- Ice Creams (NEW - Update prices from your images!) ---
     { id: 22, title: "Vanilla Ice Cream Cup", category: "Ice Cream", price: 10, snippet: "Classic vanilla cup.", image: "images/icecream_vanilla_cup.jpg", details: "Creamy vanilla ice cream in a small cup." },
-    { id: 23, title: "Vanilla Ice Cream small Cup", category: "Ice Cream", price: 5, snippet: "Classic vanilla cup.", image: "images/icecream_vanilla_cup.jpg", details: "Creamy vanilla ice cream in a small cup." },
+    { id: 23, title: "Vanilla Ice Cream Small Cup", category: "Ice Cream", price: 5, snippet: "Classic vanilla cup.", image: "images/icecream_vanilla_cup.jpg", details: "Creamy vanilla ice cream in a small cup." },
     { id: 24, title: "Strawberry Ice Cream Cup", category: "Ice Cream", price: 15, snippet: "Fruity strawberry cup.", image: "images/icecream_straw_cup.jpg", details: "Sweet strawberry ice cream." },
     { id: 25, title: "Butterscotch Cone", category: "Ice Cream", price: 35, snippet: "Crunchy butterscotch cone.", image: "images/bc_cone.jpg", details: "Crispy cone filled with butterscotch ice cream and nuts." },
     { id: 26, title: "Chocolate Cone", category: "Ice Cream", price: 35, snippet: "Chocolate overload cone.", image: "images/icecream_cone.jpg", details: "Crispy cone with chocolate ice cream and choco chips." },
-    { id: 27, title: "Mango Ice Cream (500ml)", category: "Ice Cream", price: 120, snippet: "Real mango family pack.", image: "images/icecream_stick.jpg", details: "Refreshing mango ice creamin a family-sized tub." },
+    { id: 27, title: "Mango Ice Cream (500ml)", category: "Ice Cream", price: 120, snippet: "Real mango family pack.", image: "images/icecream_stick.jpg", details: "Refreshing mango ice cream in a family-sized tub." },
     { id: 28, title: "Pista Ice Cream (500ml)", category: "Ice Cream", price: 120, snippet: "Pista flavor family pack.", image: "images/icecream_tub.jpg", details: "Rich pista ice cream in a family-sized tub." },
     { id: 29, title: "Black Current Ice Cream (500ml)", category: "Ice Cream", price: 140, snippet: "Black current family pack.", image: "images/Bc_icecream_tub.jpg", details: "Tangy and sweet black current ice cream." },
     { id: 30, title: "Cassata Slice", category: "Ice Cream", price: 40, snippet: "Multi-layered ice cream slice.", image: "images/icecream_cassata.jpg", details: "Colorful layers of ice cream with cake and nuts." },
@@ -43,12 +43,56 @@ const allProducts = [
     
 ];
 
+const state = {
+    activeCategory: "All",
+    searchTerm: ""
+};
+
+const searchResultsEl = document.getElementById("searchResults");
+const favoritesResultsEl = document.getElementById("favoritesResults");
+const searchInputEl = document.getElementById("searchInput");
+const navToggleEl = document.getElementById("navToggle");
+const navEl = document.getElementById("primaryNav");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let revealObserver;
+
 // --- 2. FAVORITES LOGIC ---
 const getFavorites = () => JSON.parse(localStorage.getItem("nandini_favorites")) || [];
 const isFavorite = (id) => getFavorites().some(fav => fav.id === id);
 
 const updateFavCount = () => {
     document.getElementById("favCount").innerText = getFavorites().length;
+};
+
+const getFilteredProducts = () => {
+    return allProducts.filter(product => {
+        const matchesCategory = state.activeCategory === "All" || product.category === state.activeCategory;
+        const term = state.searchTerm.trim().toLowerCase();
+        const matchesSearch = !term
+            || product.title.toLowerCase().includes(term)
+            || product.category.toLowerCase().includes(term)
+            || product.snippet.toLowerCase().includes(term);
+
+        return matchesCategory && matchesSearch;
+    });
+};
+
+const revealAnimatedElements = (root = document) => {
+    const animatedItems = root.querySelectorAll(".fade-in, .slide-up, .reveal-on-scroll");
+
+    if (prefersReducedMotion) {
+        animatedItems.forEach((item) => item.classList.add("is-visible"));
+        return;
+    }
+
+    animatedItems.forEach((item, index) => {
+        item.style.transitionDelay = `${Math.min(index * 60, 240)}ms`;
+        if (root !== document) {
+            item.classList.add("is-visible");
+        } else if (revealObserver) {
+            revealObserver.observe(item);
+        }
+    });
 };
 
 window.toggleFavorite = (id, btnElement) => {
@@ -63,16 +107,16 @@ window.toggleFavorite = (id, btnElement) => {
     }
     localStorage.setItem("nandini_favorites", JSON.stringify(favorites));
     updateFavCount();
-    renderCards(getFavorites(), document.getElementById("favoritesResults")); 
+    renderFavoriteResults();
 };
 
 // --- 3. UI RENDERING ---
-const renderCards = (dataArray, containerEl) => {
+const renderCards = (dataArray, containerEl, emptyMessage = "No products found.") => {
     if (!containerEl) return;
     containerEl.innerHTML = "";
     
     if (dataArray.length === 0) {
-        containerEl.innerHTML = `<div class="col-12 text-center mt-5"><p class="text-muted-custom">No products found.</p></div>`;
+        containerEl.innerHTML = `<div class="col-12 text-center mt-5"><p class="text-muted-custom">${emptyMessage}</p></div>`;
         return;
     }
     
@@ -80,42 +124,86 @@ const renderCards = (dataArray, containerEl) => {
         const activeClass = isFavorite(item.id) ? "active" : "";
         
         const cardHTML = `
-            <div class="col-md-4 mb-4 fade-in" style="animation-delay: ${index * 0.05}s">
+            <div class="col-md-6 col-lg-4 mb-4 fade-in" style="animation-delay: ${index * 0.05}s">
                 <div class="product-card">
                     <div class="price-badge">₹${item.price}</div>
                     <button class="favorite-btn ${activeClass}" onclick="toggleFavorite(${item.id}, this)">♥</button>
-                    <img src="${item.image}" alt="${item.title}" class="card-img-top">
+                    <img src="${item.image}" alt="${item.title}" class="card-img-top" loading="lazy">
                     <div class="p-4 d-flex flex-column flex-grow-1">
                         <h5 class="font-weight-bold mb-2" style="color: var(--text-main);">${item.title}</h5>
                         <p class="small text-muted mb-4">${item.snippet}</p>
                         <div class="mt-auto d-flex gap-2">
-                            <button onclick="openDetails(${item.id})" class="btn-primary-custom btn-sm w-100">Details</button>
+                            <button onclick="openDetails(${item.id})" type="button" class="btn-primary-custom btn-sm w-100">Details</button>
                         </div>
                     </div>
                 </div>
             </div>`;
-        containerEl.innerHTML += cardHTML;
+        containerEl.insertAdjacentHTML("beforeend", cardHTML);
+
+        const latestCard = containerEl.lastElementChild;
+        if (latestCard) {
+            const priceBadge = latestCard.querySelector(".price-badge");
+            const favoriteButton = latestCard.querySelector(".favorite-btn");
+
+            if (priceBadge) {
+                priceBadge.textContent = `Rs ${item.price}`;
+            }
+
+            if (favoriteButton) {
+                favoriteButton.textContent = "♥";
+                favoriteButton.type = "button";
+                favoriteButton.textContent = String.fromCharCode(9829);
+                favoriteButton.setAttribute("aria-label", `Save ${item.title}`);
+            }
+        }
     });
+};
+
+const renderProductResults = () => {
+    renderCards(getFilteredProducts(), searchResultsEl, "No matching products found. Try a different name or category.");
+    revealAnimatedElements(searchResultsEl);
+};
+
+const renderFavoriteResults = () => {
+    renderCards(getFavorites(), favoritesResultsEl, "No favorites yet. Save a few products to see them here.");
+    revealAnimatedElements(favoritesResultsEl);
+};
+
+const setActiveCategory = (category) => {
+    state.activeCategory = category;
+    document.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.classList.toggle("active", (btn.dataset.category || btn.textContent.trim()) === category);
+    });
+    renderProductResults();
+};
+
+const setupScrollAnimations = () => {
+    const animatedItems = document.querySelectorAll(".fade-in, .slide-up, .reveal-on-scroll");
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        animatedItems.forEach((item) => item.classList.add("is-visible"));
+        return;
+    }
+
+    revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.14,
+        rootMargin: "0px 0px -40px 0px"
+    });
+
+    animatedItems.forEach((item) => revealObserver.observe(item));
 };
 
 // --- 4. SEARCH & FILTER ---
 window.filterCategory = (category) => {
-    document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
-
-    if (category === 'All') {
-        renderCards(allProducts, document.getElementById("searchResults"));
-    } else {
-        const filtered = allProducts.filter(p => p.category === category);
-        renderCards(filtered, document.getElementById("searchResults"));
-    }
+    setActiveCategory(category);
 };
-
-document.getElementById('searchInput')?.addEventListener('input', (e) => {
-    const term = e.target.value.toLowerCase();
-    const filtered = allProducts.filter(p => p.title.toLowerCase().includes(term) || p.category.toLowerCase().includes(term));
-    renderCards(filtered, document.getElementById("searchResults"));
-});
 
 // --- 5. MODALS LOGIC ---
 window.openDetails = (id) => {
@@ -123,8 +211,10 @@ window.openDetails = (id) => {
     if(product) {
         document.getElementById("detailsTitle").innerText = product.title;
         document.getElementById("detailsImg").src = product.image;
+        document.getElementById("detailsImg").alt = product.title;
         document.getElementById("detailsContent").innerHTML = `<strong>Price: ₹${product.price}</strong><br><br>${product.details}`;
         document.getElementById("detailsModal").classList.remove("d-none");
+        document.getElementById("detailsContent").innerHTML = `<strong>Price: Rs ${product.price}</strong><br><br>${product.details}`;
     }
 };
 
@@ -132,23 +222,100 @@ window.closeModals = () => {
     document.querySelectorAll('.modal-overlay').forEach(m => m.classList.add("d-none"));
 };
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        closeModals();
+        closeNavMenu();
+    }
+});
+
+const closeNavMenu = () => {
+    if (!navEl || !navToggleEl) return;
+    navEl.classList.remove("nav-open");
+    document.body.classList.remove("nav-open");
+    navToggleEl.setAttribute("aria-expanded", "false");
+};
+
+const openNavMenu = () => {
+    if (!navEl || !navToggleEl) return;
+    navEl.classList.add("nav-open");
+    document.body.classList.add("nav-open");
+    navToggleEl.setAttribute("aria-expanded", "true");
+};
 
 // --- 6. INITIALIZATION & EFFECTS ---
 document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".hero-highlight-card, .contact-info-card, .gallery-img, .product-card").forEach((el) => {
+        el.classList.add("reveal-on-scroll");
+    });
+
+    revealAnimatedElements();
+    setupScrollAnimations();
     
-    renderCards(allProducts, document.getElementById("searchResults"));
-    renderCards(getFavorites(), document.getElementById("favoritesResults"));
+    renderProductResults();
+    renderFavoriteResults();
     updateFavCount();
+
+    document.querySelectorAll(".filter-pill").forEach((btn, index) => {
+        const categories = ["All", "Milk", "Dairy", "Sweets", "Ice Cream", "Pantry"];
+        const labels = ["All", "Milk", "Dairy & Ghee", "Sweets", "Ice Cream", "Pantry & Extras"];
+        btn.dataset.category = categories[index] || btn.dataset.category || btn.textContent.trim();
+        btn.textContent = labels[index] || btn.textContent.trim();
+        btn.type = "button";
+        btn.onclick = null;
+        btn.addEventListener("click", () => setActiveCategory(btn.dataset.category));
+    });
+
+    searchInputEl?.addEventListener("input", (e) => {
+        state.searchTerm = e.target.value;
+        renderProductResults();
+    });
+
+    navToggleEl?.addEventListener("click", () => {
+        if (navEl?.classList.contains("nav-open")) {
+            closeNavMenu();
+        } else {
+            openNavMenu();
+        }
+    });
+
+    navEl?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => closeNavMenu());
+    });
+
+    const topWhatsAppLink = document.querySelector('#sectionContact a[href*="wa.me"]');
+    if (topWhatsAppLink) {
+        topWhatsAppLink.textContent = "Chat on WhatsApp";
+        topWhatsAppLink.setAttribute("rel", "noopener noreferrer");
+    }
+
+    const floatingWhatsAppLink = document.querySelector('.whatsapp-float');
+    if (floatingWhatsAppLink) {
+        floatingWhatsAppLink.href = "https://api.whatsapp.com/send?phone=919019413785&text=Hello%20Nandini%20Parlour,%20I%20would%20like%20to%20know%20more%20about%20your%20products.";
+        floatingWhatsAppLink.setAttribute("rel", "noopener noreferrer");
+    }
+
+    const footerText = document.querySelector("footer .text-muted-custom");
+    if (footerText) {
+        footerText.textContent = "© 2026 Nandini Milk Parlour. Built by G Uday Kiran.";
+    }
 
     const themeToggleBtn = document.getElementById("themeToggle");
     const docHTML = document.documentElement;
+
+    const syncThemeLabel = () => {
+        const darkModeEnabled = docHTML.getAttribute("data-theme") === "dark";
+        themeToggleBtn.textContent = darkModeEnabled ? "Light" : "Dark";
+        themeToggleBtn.setAttribute("aria-label", darkModeEnabled ? "Switch to light mode" : "Switch to dark mode");
+    };
     
     if (localStorage.getItem("theme") === "dark") {
         docHTML.setAttribute("data-theme", "dark");
         themeToggleBtn.textContent = "☀️";
     }
-    
+
+    syncThemeLabel();
+
     themeToggleBtn.addEventListener("click", () => {
         if (docHTML.getAttribute("data-theme") === "dark") {
             docHTML.removeAttribute("data-theme");
@@ -160,6 +327,9 @@ document.addEventListener("DOMContentLoaded", () => {
             themeToggleBtn.textContent = "☀️";
         }
     });
+
+    themeToggleBtn.addEventListener("click", syncThemeLabel);
+    syncThemeLabel();
 
     const typewriterEl = document.getElementById("typewriter-text");
     const textToType = "Fresh Dairy Every Day";
@@ -194,6 +364,45 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById('lightboxImg').src = e.target.src;
             document.getElementById('lightboxModal').classList.remove('d-none');
         });
+    });
+
+    document.querySelectorAll('.modal-overlay').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModals();
+            }
+        });
+    });
+
+    const mapCloseBtn = document.querySelector('#mapModal .close-btn');
+    if (mapCloseBtn) {
+        mapCloseBtn.type = 'button';
+        mapCloseBtn.setAttribute('aria-label', 'Close map modal');
+        mapCloseBtn.textContent = String.fromCharCode(215);
+    }
+
+    const detailsCloseBtn = document.querySelector('#detailsModal .close-btn');
+    if (detailsCloseBtn) {
+        detailsCloseBtn.type = 'button';
+        detailsCloseBtn.setAttribute('aria-label', 'Close details modal');
+        detailsCloseBtn.textContent = String.fromCharCode(215);
+        detailsCloseBtn.textContent = '×';
+    }
+
+    const lightboxCloseBtn = document.querySelector('#lightboxModal .close-btn');
+    if (lightboxCloseBtn) {
+        lightboxCloseBtn.type = 'button';
+        lightboxCloseBtn.setAttribute('aria-label', 'Close gallery preview');
+        lightboxCloseBtn.textContent = String.fromCharCode(215);
+        lightboxCloseBtn.textContent = '×';
+    }
+
+    document.querySelectorAll('#mapModal .close-btn, #detailsModal .close-btn, #lightboxModal .close-btn').forEach((btn) => {
+        btn.textContent = String.fromCharCode(215);
+    });
+
+    document.querySelectorAll("footer .text-muted-custom").forEach((footerCopy) => {
+        footerCopy.textContent = "(c) 2026 Nandini Milk Parlour. Built by G Uday Kiran.";
     });
 
   // --- WHATSAPP CONTACT FORM FIX ---

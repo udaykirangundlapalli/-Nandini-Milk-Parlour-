@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse fresh milk, dairy, sweets, and ice cream from Nandini Milk Parlour and order quickly on WhatsApp.">
     <title>Nandini Milk Parlour | Premium Dairy</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
@@ -13,7 +14,12 @@
             <img src="images/logo.jpg" alt="Nandini Parlour Logo" class="nav-logo-img">
             Nandini<span>Parlour</span>
         </a>
-        <nav class="nav-links d-flex align-items-center">
+        <button id="navToggle" class="nav-toggle-btn" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="primaryNav" class="nav-links d-flex align-items-center">
             <a href="#sectionHome">Home</a>
             <a href="#sectionExplore">Products</a>
             <a href="#sectionFavorites">Favorites ( <span id="favCount">0</span> )</a>
@@ -27,19 +33,40 @@
         <section id="sectionHome" class="hero position-relative">
             <div id="particles-js"></div>
             <div class="container text-center hero-content position-relative" style="z-index: 10;">
+                <p class="hero-eyebrow fade-in">Fresh dairy, sweets, and everyday essentials</p>
                 <h1 class="slide-up"><span id="typewriter-text"></span><span class="typewriter-cursor">|</span></h1>
-                <p class="fade-in mt-3">Pure, healthy, and trusted dairy delivered to your neighborhood.</p>
-                <a href="#sectionExplore" class="btn-primary-custom d-inline-block text-decoration-none mt-4 btn-pulse">Explore Products</a>
+                <p class="fade-in mt-3 hero-subtitle">Pure, healthy, and trusted dairy delivered to your neighborhood with quick WhatsApp ordering.</p>
+                <div class="hero-actions">
+                    <a href="#sectionExplore" class="btn-primary-custom d-inline-block text-decoration-none mt-4 btn-pulse">Explore Products</a>
+                    <a href="https://wa.me/919019413785" target="_blank" rel="noopener noreferrer" class="btn-secondary-custom d-inline-block text-decoration-none mt-4">Order on WhatsApp</a>
+                </div>
+                <div class="hero-highlights fade-in">
+                    <div class="hero-highlight-card">
+                        <strong>Fresh Daily</strong>
+                        <span>Milk, curd, ghee, sweets, and more</span>
+                    </div>
+                    <div class="hero-highlight-card">
+                        <strong>Quick Ordering</strong>
+                        <span>Perfect for repeat orders and daily pickups</span>
+                    </div>
+                    <div class="hero-highlight-card">
+                        <strong>Local Service</strong>
+                        <span>Serving customers in Koramangala</span>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section id="sectionExplore" class="search-area pt-5 pb-5 alt-bg">
             <div class="container py-5">
+                <div class="section-shell">
                 <div class="search-wrapper mx-auto text-center mb-5">
+                    <p class="section-kicker slide-up">Browse Catalog</p>
                     <h2 class="section-title mb-4 slide-up">Our Fresh Products</h2>
-                    <input id="searchInput" type="search" placeholder="Search for milk, ghee, sweets..." class="search-input shadow-sm">
+                    <p class="text-muted-custom">Search by product name or filter by category to find your favorites faster.</p>
+                    <input id="searchInput" type="search" placeholder="Search for milk, ghee, sweets..." class="search-input shadow-sm" aria-label="Search products">
                     <div class="category-pills mt-4 text-center">
-                        <button class="filter-pill active" onclick="filterCategory('All')">All</button>
+                        <button class="filter-pill active" type="button" data-category="All">All</button>
                         <button class="filter-pill" onclick="filterCategory('Milk')">🥛 Milk</button>
                         <button class="filter-pill" onclick="filterCategory('Dairy')">🧀 Dairy & Ghee</button>
                         <button class="filter-pill" onclick="filterCategory('Sweets')">🍬 Sweets</button>
@@ -48,22 +75,28 @@
                     </div>
                 </div>
                 <div class="row mt-5" id="searchResults"></div> 
+                </div>
             </div>
         </section>
 
         <section id="sectionFavorites" class="search-area pt-5 pb-5">
             <div class="container py-5">
-                <div class="text-center mb-5">
-                    <h2 class="section-title slide-up">Your Saved Items</h2>
-                    <p class="text-muted-custom">Your personal wishlist of Nandini products.</p>
+                <div class="section-shell">
+                    <div class="text-center mb-5">
+                        <p class="section-kicker slide-up">Saved For Later</p>
+                        <h2 class="section-title slide-up">Your Saved Items</h2>
+                        <p class="text-muted-custom">Your personal wishlist of Nandini products.</p>
+                    </div>
+                    <div class="row" id="favoritesResults"></div>
                 </div>
-                <div class="row" id="favoritesResults"></div>
             </div>
         </section>
 
         <section id="sectionGallery" class="search-area pt-5 pb-5 alt-bg">
             <div class="container py-5">
+                <div class="section-shell">
                 <div class="text-center mb-5">
+                    <p class="section-kicker slide-up">Inside The Store</p>
                     <h2 class="section-title slide-up">Store Gallery</h2>
                     <p class="text-muted-custom">A look inside our daily operations and fresh stock.</p>
                 </div>
@@ -88,8 +121,9 @@
                      <img src="images\vanilla_milkshake.jpg" class="gallery-img shadow-sm" alt="Nandini vanilla_milkshake">
                 
 
-                     <img src="images\vanilla_icecream.jpg" class="gallery-img shadow-sm" alt="Nandini vanilla_icecream">
+                     <img src="images\vanilla_Family_pack.jpg" class="gallery-img shadow-sm" alt="Nandini vanilla_icecream">
                      <img src="images\butterscotch_icecream.jpg" class="gallery-img shadow-sm" alt="Nandini butterscotch_icecream">
+                </div>
                 </div>
             </div>
         </section>
@@ -98,8 +132,21 @@
             <div class="container py-5">
                 <div class="row justify-content-center">
                     <div class="col-md-8 text-center">
+                        <div class="section-shell section-shell-compact">
+                        <p class="section-kicker slide-up">Visit Or Order</p>
                         <h2 class="section-title slide-up mb-4">Visit Us</h2>
                         <p class="text-muted-custom mb-4">Drop by our Koramangala store or message us directly on WhatsApp for quick orders and inquiries.</p>
+                        
+                        <div class="contact-quick-info">
+                            <div class="contact-info-card">
+                                <strong>Fresh Every Day</strong>
+                                <span>Daily milk, dairy, sweets, and pantry essentials.</span>
+                            </div>
+                            <div class="contact-info-card">
+                                <strong>Quick Ordering</strong>
+                                <span>Fast WhatsApp ordering for repeat customers and pickups.</span>
+                            </div>
+                        </div>
                         
                         <a href="https://wa.me/919019413785" target="_blank" class="btn-primary-custom d-inline-block text-decoration-none mb-5" style="background-color: #25D366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);">
                             💬 Chat on WhatsApp
@@ -109,15 +156,16 @@
 
                         <form id="contactForm" class="contact-form text-left shadow-sm">
                             <div class="form-group">
-                                <label>Your Name</label>
+                                <label for="waName">Your Name</label>
                                 <input type="text" id="waName" class="form-control custom-input" required>
                             </div>
                             <div class="form-group">
-                                <label>Your Inquiry / Order</label>
+                                <label for="waMessage">Your Inquiry / Order</label>
                                 <textarea id="waMessage" class="form-control custom-input" rows="4" required placeholder="E.g., I would like to order 5 packets of Blue Milk..."></textarea>
                             </div>
                             <button type="submit" class="btn-primary-custom w-100 mt-3" style="background-color: #25D366;">Send via WhatsApp</button>
                         </form>
+                        </div>
                     </div>
                 </div>
             </div>
